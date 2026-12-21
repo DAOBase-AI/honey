@@ -1,0 +1,26 @@
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.28;
+
+/// @notice Minimal Pancake V3 pool surface used by BeeWbnbV3Ladder (slot0 / spacing / tokens).
+interface IPancakeV3Pool {
+  function token0() external view returns (address);
+
+  function token1() external view returns (address);
+
+  function fee() external view returns (uint24);
+
+  function tickSpacing() external view returns (int24);
+
+  function slot0()
+    external
+    view
+    returns (
+      uint160 sqrtPriceX96,
+      int24 tick,
+      uint16 observationIndex,
+      uint16 observationCardinality,
+      uint16 observationCardinalityNext,
+      uint32 feeProtocol,
+      bool unlocked
+    );
+}
